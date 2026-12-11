@@ -30,7 +30,7 @@ export default function ProductInquiryActions({ product }) {
         <div className="flex flex-col sm:flex-row gap-4 flex-1 sm:flex-none">
           <button 
             onClick={handleInquire}
-            className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-10 py-5 rounded-2xl font-extrabold text-xl transition-all shadow-xl shadow-green-600/20 active:scale-95 flex-1"
+            className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-10 py-5 rounded-2xl font-extrabold text-xl smooth-btn shadow-xl shadow-emerald-600/20 hover:-translate-y-0.5 active:scale-95 flex-1"
           >
             Inquire on WhatsApp
           </button>

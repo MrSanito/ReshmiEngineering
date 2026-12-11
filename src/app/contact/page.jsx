@@ -2,6 +2,7 @@ import React from "react";
 import { Phone, MessageCircle, Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { COMPANY, getWhatsAppUrl } from "src/lib/contacts";
+import Reveal from "src/components/Reveal";
 
 export const metadata = {
   title: "Contact Us | Reshmi Engineering",
@@ -29,7 +30,7 @@ const ContactPage = () => {
     <div className="min-h-screen bg-white dark:bg-slate-950 pt-20 transition-colors duration-300">
       {/* Hero Header */}
       <section className="bg-slate-950 text-white py-20 px-6 border-b border-white/10">
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="max-w-7xl mx-auto text-center animate-fade-in-up">
           <span className="inline-block px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-widest mb-4">
             Direct Contact
           </span>
@@ -43,7 +44,7 @@ const ContactPage = () => {
       <section className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Contact Info */}
-          <div className="space-y-8">
+          <Reveal className="space-y-8">
             <div>
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
                 Talk to Our Machining Team
@@ -110,10 +111,10 @@ const ContactPage = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Direct Quote Card */}
-          <div className="bg-slate-50 dark:bg-slate-900 rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-6">
+          <Reveal delay={100} className="bg-slate-50 dark:bg-slate-900 rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 shadow-sm space-y-6">
             <span className="inline-block px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-sky-400 text-xs font-bold uppercase tracking-wider">
               Fast Quote Request
             </span>
@@ -154,19 +155,19 @@ const ContactPage = () => {
                 href={getWhatsAppUrl("Hi Reshmi Engineering, I'd like to discuss a Lathe / CNC machining requirement.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl smooth-btn hover:-translate-y-0.5"
               >
                 <MessageCircle className="w-5 h-5" />
                 Message on WhatsApp
               </a>
               <Link
                 href="/categories"
-                className="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-blue-600 hover:text-white font-bold py-4 px-6 rounded-xl transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-blue-600 hover:text-white font-bold py-4 px-6 rounded-xl smooth-btn hover:-translate-y-0.5"
               >
                 Browse Processes
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

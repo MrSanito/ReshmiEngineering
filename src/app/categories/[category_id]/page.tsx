@@ -4,6 +4,7 @@ import ProductCard from "../components/ProductCard";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { COMPANY } from "src/lib/contacts";
+import Reveal from "src/components/Reveal";
 
 export async function generateStaticParams() {
   return categories.map((category) => ({
@@ -144,8 +145,10 @@ export default async function CategoryDetailPage({ params }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {category.products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {category.products.map((product, idx) => (
+              <Reveal key={product.id} delay={(idx % 3) * 60}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </main>

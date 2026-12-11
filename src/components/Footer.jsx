@@ -10,7 +10,7 @@ const Footer = () => {
         {/* Brand Column */}
         <div className="md:col-span-2">
           <Link href="/" className="flex items-center gap-3 mb-6 group">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 text-white font-black text-xl shadow-lg ring-1 ring-white/20 group-hover:scale-105 transition-transform">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 text-white font-black text-xl shadow-lg ring-1 ring-white/20 smooth-btn group-hover:scale-105">
               R
             </div>
             <span className="text-xl font-bold tracking-tight text-white">

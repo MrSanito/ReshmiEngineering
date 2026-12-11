@@ -14,7 +14,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <>
-      <div className="group glass-card rounded-3xl shadow-lg hover:shadow-blue-500/15 transition-all duration-500 border border-slate-200/70 dark:border-white/10 overflow-hidden flex flex-col h-full hover:-translate-y-2">
+      <div className="group glass-card rounded-3xl shadow-lg hover:shadow-xl hover:shadow-blue-500/15 smooth-card border border-slate-200/70 dark:border-white/10 hover:border-blue-500/40 overflow-hidden flex flex-col h-full hover:-translate-y-1.5">
         <Link
           href={`/products/${product.id}`}
           className="relative h-60 overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer block"
@@ -25,14 +25,14 @@ const ProductCard = ({ product }) => {
             fill
             quality={70}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-1000 group-hover:scale-110"
+            className="object-cover smooth-img group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]" />
         </Link>
 
         <div className="p-7 flex-1 flex flex-col">
           <Link href={`/products/${product.id}`}>
-            <h3 className="font-bold text-slate-900 dark:text-white text-xl mb-2.5 tracking-tight group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xl mb-2.5 tracking-tight group-hover:text-blue-600 dark:group-hover:text-sky-400 smooth-link">
               {product.name}
             </h3>
           </Link>
@@ -41,7 +41,7 @@ const ProductCard = ({ product }) => {
           </p>
           <Link
             href={`/products/${product.id}`}
-            className="text-blue-600 dark:text-sky-400 text-sm font-bold hover:underline mb-5 inline-block"
+            className="text-blue-600 dark:text-sky-400 text-sm font-bold hover:underline mb-5 inline-block smooth-link"
           >
             View Process Specs &rarr;
           </Link>
@@ -63,7 +63,7 @@ const ProductCard = ({ product }) => {
                 window.open(whatsappUrl, "_blank");
                 setIsModalOpen(true);
               }}
-              className="px-5 py-2.5 bg-slate-950 dark:bg-white text-white dark:text-slate-950 group-hover:bg-blue-600 group-hover:text-white text-sm font-bold rounded-xl transition-all duration-300 shadow-md active:scale-95 flex items-center gap-2"
+              className="px-5 py-2.5 bg-slate-950 dark:bg-white text-white dark:text-slate-950 group-hover:bg-blue-600 group-hover:text-white text-sm font-bold rounded-xl smooth-btn shadow-md active:scale-95 flex items-center gap-2"
             >
               Inquire
             </button>

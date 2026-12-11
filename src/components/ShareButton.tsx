@@ -22,7 +22,7 @@ export default function ShareButton({ productName }) {
   return (
     <button
       onClick={handleShare}
-      className="flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white px-8 py-4 rounded-2xl font-bold text-lg transition-all active:scale-95 w-full sm:w-auto"
+      className="flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white px-8 py-4 rounded-2xl font-bold text-lg smooth-btn hover:-translate-y-0.5 active:scale-95 w-full sm:w-auto"
     >
       <Share2 className="w-5 h-5" /> Share
     </button>

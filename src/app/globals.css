@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
-/* Global Font Scaling */
+/* Global Font Scaling & Smooth Scrolling */
 html {
-  font-size: 14px; /* Base size reduced from default 16px */
+  font-size: 14px;
+  scroll-behavior: smooth;
 }
 
 @media (min-width: 768px) {
   html {
-    font-size: 15px; /* Slightly larger on desktops but still compact */
+    font-size: 15px;
   }
 }
 
 @layer base {
   body {
-    @apply bg-white text-gray-900 transition-colors duration-300;
+    @apply bg-white text-slate-900;
+    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .dark body {
-    @apply bg-gray-950 text-gray-100;
+    @apply bg-slate-950 text-slate-100;
   }
 }
-
-
 
 @custom-variant dark (&:is(.dark *));
 
@@ -66,6 +67,7 @@ html {
 
 :root {
   --radius: 0.625rem;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -135,23 +137,55 @@ html {
 
 @layer utilities {
   .grid-pattern {
-    background-image: 
+    background-image:
       linear-gradient(to right, oklch(1 0 0 / 0.05) 1px, transparent 1px),
       linear-gradient(to bottom, oklch(1 0 0 / 0.05) 1px, transparent 1px);
     background-size: 40px 40px;
   }
   .dark .grid-pattern {
-    background-image: 
+    background-image:
       linear-gradient(to right, oklch(1 0 0 / 0.03) 1px, transparent 1px),
       linear-gradient(to bottom, oklch(1 0 0 / 0.03) 1px, transparent 1px);
   }
-  
+
   .glow-accent {
     box-shadow: 0 0 24px 2px oklch(0.58 0.2 250 / 0.2);
   }
-  
+
   .glass-card {
     @apply bg-white/75 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200/60 dark:border-white/10;
+  }
+
+  /* Smooth GPU-composited micro-interaction utilities */
+  .smooth-card {
+    transition:
+      transform 480ms var(--ease-smooth),
+      box-shadow 480ms var(--ease-smooth),
+      border-color 350ms var(--ease-smooth),
+      background-color 350ms var(--ease-smooth);
+    will-change: transform;
+  }
+
+  .smooth-btn {
+    transition:
+      transform 320ms var(--ease-smooth),
+      box-shadow 320ms var(--ease-smooth),
+      background-color 280ms var(--ease-smooth),
+      border-color 280ms var(--ease-smooth),
+      color 280ms var(--ease-smooth),
+      opacity 280ms var(--ease-smooth);
+  }
+
+  .smooth-img {
+    transition: transform 720ms var(--ease-smooth);
+    will-change: transform;
+  }
+
+  .smooth-link {
+    transition:
+      color 260ms var(--ease-smooth),
+      transform 280ms var(--ease-smooth),
+      opacity 260ms var(--ease-smooth);
   }
 }
 
@@ -162,21 +196,96 @@ html {
   body {
     @apply bg-background text-foreground selection:bg-sky-500/30;
   }
+
+  /* Smooth native <details> accordion expansion in supporting browsers */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      transition:
+        height 380ms var(--ease-smooth),
+        opacity 320ms var(--ease-smooth),
+        content-visibility 380ms allow-discrete;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate3d(0, 22px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 780ms var(--ease-smooth) both;
 }
 
+.animate-hero-delay-1 {
+  animation: fadeInUp 760ms var(--ease-smooth) 70ms both;
+}
 
+.animate-hero-delay-2 {
+  animation: fadeInUp 780ms var(--ease-smooth) 150ms both;
+}
+
+.animate-hero-delay-3 {
+  animation: fadeInUp 800ms var(--ease-smooth) 230ms both;
+}
+
+.animate-hero-delay-4 {
+  animation: fadeInUp 820ms var(--ease-smooth) 310ms both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 1.8s var(--ease-smooth) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

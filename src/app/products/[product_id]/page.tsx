@@ -6,6 +6,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import ProductInquiryActions from "src/components/ProductInquiryActions";
 import { COMPANY } from "src/lib/contacts";
+import Reveal from "src/components/Reveal";
 
 export async function generateStaticParams() {
   return categories.flatMap((category) =>
@@ -96,7 +97,7 @@ export default async function ProductDetailPage({ params }) {
                   src={product.image || "/Hero.jpg"}
                   alt={product.name}
                   fill
-                  className="object-contain p-8 group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain p-8 smooth-img group-hover:scale-105"
                   priority
                 />
               </div>
@@ -266,11 +267,11 @@ export default async function ProductDetailPage({ params }) {
                   {product.faqs.map((faq, idx) => (
                     <details
                       key={idx}
-                      className="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 open:bg-white dark:open:bg-slate-950 open:shadow-lg transition-all duration-300"
+                      className="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 open:bg-white dark:open:bg-slate-950 open:shadow-lg transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     >
                       <summary className="flex cursor-pointer items-center justify-between gap-4 p-6 font-bold text-slate-900 dark:text-white">
                         {faq.question}
-                        <ChevronRight className="w-5 h-5 transition-transform group-open:rotate-90 text-blue-600 dark:text-sky-400" />
+                        <ChevronRight className="w-5 h-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-90 text-blue-600 dark:text-sky-400" />
                       </summary>
                       <div className="px-6 pb-6 text-slate-600 dark:text-slate-300">
                         {faq.answer}
@@ -299,29 +300,30 @@ export default async function ProductDetailPage({ params }) {
             {category.products
               .filter((p) => p.id !== product_id)
               .slice(0, 4)
-              .map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/products/${item.id}`}
-                  className="group bg-white dark:bg-slate-900 p-6 rounded-[2rem] border border-slate-200/70 dark:border-slate-800 hover:border-blue-500 transition-all shadow-sm hover:shadow-xl flex flex-col gap-6"
-                >
-                  <div className="relative aspect-square bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
-                      {item.name}
-                    </h3>
-                    <span className="text-xs font-black text-blue-600 dark:text-sky-400 uppercase tracking-widest">
-                      Explore Process
-                    </span>
-                  </div>
-                </Link>
+              .map((item, idx) => (
+                <Reveal key={item.id} delay={idx * 60}>
+                  <Link
+                    href={`/products/${item.id}`}
+                    className="group h-full bg-white dark:bg-slate-900 p-6 rounded-[2rem] border border-slate-200/70 dark:border-slate-800 hover:border-blue-500 smooth-card shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col gap-6"
+                  >
+                    <div className="relative aspect-square bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        className="object-cover smooth-img group-hover:scale-105"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 smooth-link">
+                        {item.name}
+                      </h3>
+                      <span className="text-xs font-black text-blue-600 dark:text-sky-400 uppercase tracking-widest">
+                        Explore Process
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
               ))}
           </div>
         </section>

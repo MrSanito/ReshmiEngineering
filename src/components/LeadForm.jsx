@@ -90,7 +90,7 @@ const LeadForm = ({ open, onOpenChange }) => {
             <DialogClose asChild>
               <Button variant="ghost" className="font-bold">Cancel</Button>
             </DialogClose>
-            <Button type="submit" className="bg-green-600 hover:bg-green-700 text-white font-black px-8 h-12 rounded-xl transition-all shadow-lg shadow-green-600/20 flex-1">
+            <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 h-12 rounded-xl smooth-btn shadow-lg shadow-emerald-600/20 flex-1 active:scale-[0.98]">
               Submit on WhatsApp
             </Button>
           </DialogFooter>
