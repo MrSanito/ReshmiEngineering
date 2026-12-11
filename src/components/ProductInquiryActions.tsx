@@ -19,13 +19,13 @@ export default function ProductInquiryActions({ product }) {
 
   return (
     <>
-      <div className="mb-12 bg-gray-50 dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 flex flex-wrap items-center justify-between gap-8">
+      <div className="mb-12 bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl border border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-8">
         <div>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 dark:text-gray-500 font-bold mb-2">Estimated Price</span>
-          <span className="text-5xl font-extrabold text-gray-900 dark:text-white">
-            {product.price !== "₹---" ? product.price : "Contact for Pricing"}
+          <span className="block text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500 font-bold mb-2">Estimated Job Cost</span>
+          <span className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
+            {product.price !== "₹---" ? product.price : "Request Quote"}
           </span>
-          <p className="text-xs text-orange-700 mt-2 font-medium italic">* Production cost depends on custom size and material specifications</p>
+          <p className="text-xs text-blue-700 dark:text-sky-400 mt-2 font-medium italic">* Pricing varies with material grade, batch quantity, and tolerance band</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 flex-1 sm:flex-none">
           <button 

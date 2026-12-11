@@ -5,8 +5,8 @@ export default function manifest() {
     description: 'Precision conventional lathe machining and CNC machine job work processes for custom industrial components.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#fff',
-    theme_color: '#ea580c',
+    background_color: '#f8fafc',
+    theme_color: '#0284c7',
     icons: [
       {
         src: '/favicon.ico',

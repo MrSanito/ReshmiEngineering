@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const desc = `Explore ${category.name} at Reshmi Engineering. Precision job work and custom industrial machining tailored to your drawings.`;
+  const desc = `Explore ${category.name} at Reshmi Engineering. Contract lathe and CNC job work tailored to your drawings and tolerances.`;
   const pageTitle = `${category.name} | Reshmi Engineering`;
 
   return {
@@ -57,16 +57,16 @@ export default async function CategoryDetailPage({ params }) {
 
   if (!category) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-950 text-center px-4 transition-colors duration-300">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 text-center px-4 transition-colors duration-300">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
           Category Not Found
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mb-8">
+        <p className="text-slate-500 dark:text-slate-400 mb-8">
           We couldn&apos;t find the process division you&apos;re looking for.
         </p>
         <Link
           href="/categories"
-          className="bg-orange-700 text-white px-6 py-3.5 rounded-lg font-medium hover:bg-orange-800 transition min-h-[48px] inline-flex items-center"
+          className="bg-blue-600 text-white px-6 py-3.5 rounded-xl font-medium hover:bg-blue-700 transition min-h-[48px] inline-flex items-center"
         >
           Back to Processes
         </Link>
@@ -75,24 +75,24 @@ export default async function CategoryDetailPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300 pt-20">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300 pt-20">
       {/* Category Hero / Header */}
-      <div className="bg-white dark:bg-gray-900 shadow-sm border-b border-gray-100 dark:border-gray-800">
+      <div className="bg-white dark:bg-slate-900 shadow-sm border-b border-slate-200/70 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-          <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6 font-medium">
-            <Link href="/categories" className="hover:text-orange-600 dark:hover:text-orange-500 transition">
+          <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 font-medium">
+            <Link href="/categories" className="hover:text-blue-600 dark:hover:text-sky-400 transition">
               Processes
             </Link>
             <ChevronRight className="w-4 h-4" />
-            <span className="text-gray-900 dark:text-gray-200">{category.name}</span>
+            <span className="text-slate-900 dark:text-slate-200">{category.name}</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-start gap-6">
             <div className="flex-1">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
                 {category.name}
               </h1>
-              <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed max-w-3xl">
+              <p className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed max-w-3xl">
                 {category.description}
               </p>
             </div>
@@ -103,19 +103,19 @@ export default async function CategoryDetailPage({ params }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row gap-8">
         {/* Sidebar Navigation */}
         <aside className="lg:w-64 flex-shrink-0">
-          <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-5 sticky top-24">
-            <h2 className="font-bold text-gray-900 dark:text-white text-lg mb-4 flex items-center gap-2">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/70 dark:border-white/10 p-5 sticky top-24">
+            <h2 className="font-bold text-slate-900 dark:text-white text-lg mb-4">
               Machining Divisions
             </h2>
-            <nav className="space-y-1">
+            <nav className="space-y-1.5">
               {categories.map((cat) => (
                 <Link
                   key={cat.id}
                   href={`/categories/${cat.id}`}
-                  className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`block px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     cat.id === category_id
-                      ? "bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 border-l-4 border-orange-500"
-                      : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-200"
+                      ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-sky-400 border-l-4 border-blue-600"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200"
                   }`}
                 >
                   {cat.name}
@@ -123,13 +123,13 @@ export default async function CategoryDetailPage({ params }) {
               ))}
             </nav>
 
-            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+            <div className="mt-8 pt-6 border-t border-slate-200/70 dark:border-white/10">
               <Link
                 href="/contact"
-                className="block p-4 bg-gray-900 dark:bg-gray-800 rounded-lg text-white text-center hover:bg-gray-800 dark:hover:bg-gray-700 transition-colors"
+                className="block p-4 bg-slate-900 dark:bg-slate-800 rounded-xl text-white text-center hover:bg-blue-600 transition-colors"
               >
-                <p className="text-sm font-medium opacity-80 mb-1">Need custom job work?</p>
-                <span className="font-bold">Contact Us &rarr;</span>
+                <p className="text-xs font-medium opacity-80 mb-1">Have custom prints?</p>
+                <span className="font-bold text-sm">Request Quote &rarr;</span>
               </Link>
             </div>
           </div>
@@ -138,7 +138,7 @@ export default async function CategoryDetailPage({ params }) {
         {/* Process Grid */}
         <main className="flex-1">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200">
+            <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200">
               {category.products.length} Processes Available
             </h2>
           </div>

@@ -3,14 +3,14 @@
 Keep this document in the codebase as the source of truth for the design and architecture of the Reshmi Engineering website.
 
 ## 1. Core Aesthetics & Philosophy
-- **Style**: Modern, Industrial, High-Tech, Precision Machining.
-- **Tone**: Reliable, Accurate, Technical.
-- **Key Visual Elements**: Smooth gradients, glassmorphism navigation, high-contrast dark/light modes, and subtle grid overlays.
+- **Style**: Cool-toned Industrial Steel, Precision Machining, Technical Clarity.
+- **Tone**: Direct, Accurate, Workshop-Grounded.
+- **Key Visual Elements**: Asymmetric hero showcase, cool slate surfaces (`slate-950` / `slate-900`), cobalt blue + electric cyan highlights, and subtle blueprint grids.
 
-## 2. Color Palette (OKLCH)
-- **Main Accent (Orange)**: `oklch(0.646 0.222 41.116)` (Tailwind `orange-600`)
-- **Dark Mode Background**: `oklch(0.145 0 0)` (`gray-950`)
-- **Light Mode Background**: `oklch(1 0 0)` (`white`)
+## 2. Color Palette
+- **Primary Accent**: Cobalt Blue (`blue-600` / `#2563eb`) paired with Cyan/Sky (`cyan-500` / `sky-400`)
+- **Dark Mode Surface**: Slate (`slate-950` / `slate-900`)
+- **Light Mode Surface**: White / Cool Ice Slate (`slate-50`)
 
 ## 3. Core Service Scope
 - **Lathe Machine Processes (12)**: Turning, Facing, Step Turning, Taper Turning, Thread Cutting, Grooving, Parting / Cut-Off, Knurling, Boring, Drilling, Chamfering, Reaming.
