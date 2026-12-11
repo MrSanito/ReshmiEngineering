@@ -1,6 +1,6 @@
 import React from "react";
 import { categories } from "src/app/data/data";
-import { ChevronRight, CheckCircle2, Factory, ShieldCheck, Zap } from "lucide-react";
+import { CheckCircle2, Factory, ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -77,16 +77,15 @@ export default async function ProductDetailPage({ params }) {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950 transition-colors duration-300 pt-24 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-10 font-medium">
-          <Link href="/" className="hover:text-blue-600 dark:hover:text-sky-400 transition">Home</Link>
-          <ChevronRight className="w-4 h-4" />
-          <Link href="/categories" className="hover:text-blue-600 dark:hover:text-sky-400 transition">Processes</Link>
-          <ChevronRight className="w-4 h-4" />
-          <Link href={`/categories/${category.id}`} className="hover:text-blue-600 dark:hover:text-sky-400 transition truncate">{category.name}</Link>
-          <ChevronRight className="w-4 h-4" />
-          <span className="text-slate-900 dark:text-slate-100 truncate font-bold">{product.name}</span>
-        </nav>
+        {/* DaisyUI Breadcrumb */}
+        <div className="breadcrumbs text-sm text-slate-500 dark:text-slate-400 mb-10 font-medium">
+          <ul>
+            <li><Link href="/" className="hover:text-blue-600 dark:hover:text-sky-400">Home</Link></li>
+            <li><Link href="/categories" className="hover:text-blue-600 dark:hover:text-sky-400">Processes</Link></li>
+            <li><Link href={`/categories/${category.id}`} className="hover:text-blue-600 dark:hover:text-sky-400">{category.name}</Link></li>
+            <li className="text-slate-900 dark:text-slate-100 font-bold">{product.name}</li>
+          </ul>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
           {/* Left Column: Image & Highlights */}
@@ -165,14 +164,14 @@ export default async function ProductDetailPage({ params }) {
                   Technical Capabilities
                 </h2>
                 <div className="bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
-                  <table className="w-full text-left">
+                  <table className="table table-zebra w-full text-left">
                     <tbody>
-                      {Object.entries(product.specifications).map(([key, value], idx) => (
-                        <tr key={key} className={idx % 2 === 0 ? "bg-slate-50/70 dark:bg-slate-900/40" : "bg-white dark:bg-slate-950"}>
-                          <th className="px-6 py-5 text-sm font-bold text-slate-500 dark:text-slate-400 border-b border-slate-200/70 dark:border-slate-800 w-1/3">
+                      {Object.entries(product.specifications).map(([key, value]) => (
+                        <tr key={key}>
+                          <th className="px-6 py-5 text-sm font-bold text-slate-500 dark:text-slate-400 w-1/3">
                             {key}
                           </th>
-                          <td className="px-6 py-5 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200/70 dark:border-slate-800">
+                          <td className="px-6 py-5 text-sm font-bold text-slate-900 dark:text-white">
                             {String(value)}
                           </td>
                         </tr>
@@ -263,20 +262,20 @@ export default async function ProductDetailPage({ params }) {
                 <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-8">
                   Frequently Asked Questions
                 </h2>
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {product.faqs.map((faq, idx) => (
-                    <details
+                    <div
                       key={idx}
-                      className="group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 open:bg-white dark:open:bg-slate-950 open:shadow-lg transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="collapse collapse-arrow bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800"
                     >
-                      <summary className="flex cursor-pointer items-center justify-between gap-4 p-6 font-bold text-slate-900 dark:text-white">
+                      <input type="checkbox" defaultChecked={idx === 0} aria-label={faq.question} />
+                      <div className="collapse-title font-bold text-slate-900 dark:text-white py-5 px-6">
                         {faq.question}
-                        <ChevronRight className="w-5 h-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-90 text-blue-600 dark:text-sky-400" />
-                      </summary>
-                      <div className="px-6 pb-6 text-slate-600 dark:text-slate-300">
-                        {faq.answer}
                       </div>
-                    </details>
+                      <div className="collapse-content text-slate-600 dark:text-slate-300 px-6">
+                        <p className="pb-2 leading-relaxed">{faq.answer}</p>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </section>

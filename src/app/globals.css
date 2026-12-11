@@ -1,15 +1,32 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
 
-/* Global Font Scaling & Smooth Scrolling */
+/* Global Font Scaling */
 html {
   font-size: 14px;
-  scroll-behavior: smooth;
 }
 
 @media (min-width: 768px) {
   html {
     font-size: 15px;
   }
+}
+
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @layer base {
@@ -65,16 +82,31 @@ html {
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
+:root,
+[data-theme="light"] {
   --radius: 0.625rem;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  /* DaisyUI Cobalt-Cyan Tokens (Light) */
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97.5% 0.004 250);
+  --color-base-300: oklch(93% 0.01 250);
+  --color-base-content: oklch(20% 0.02 255);
+  --color-primary: oklch(54% 0.22 258);
+  --color-primary-content: oklch(98% 0.01 255);
+  --color-secondary: oklch(68% 0.15 205);
+  --color-secondary-content: oklch(98% 0.01 205);
+  --color-accent: oklch(62% 0.18 235);
+  --color-accent-content: oklch(98% 0.01 235);
+  --color-info: oklch(68% 0.16 230);
+  --color-success: oklch(64% 0.17 160);
+  /* Shadcn Compat Tokens */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.55 0.22 258);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -85,7 +117,7 @@ html {
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.55 0.22 258);
   --chart-1: oklch(0.55 0.22 258);
   --chart-2: oklch(0.68 0.16 205);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -93,7 +125,7 @@ html {
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: oklch(0.55 0.22 258);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -101,15 +133,30 @@ html {
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
+.dark,
+[data-theme="dark"] {
+  /* DaisyUI Cobalt-Cyan Tokens (Dark) */
+  --color-base-100: oklch(15% 0.015 255);
+  --color-base-200: oklch(19% 0.018 255);
+  --color-base-300: oklch(24% 0.02 255);
+  --color-base-content: oklch(96% 0.01 255);
+  --color-primary: oklch(62% 0.21 255);
+  --color-primary-content: oklch(98% 0.01 255);
+  --color-secondary: oklch(72% 0.15 205);
+  --color-secondary-content: oklch(15% 0.02 205);
+  --color-accent: oklch(68% 0.17 230);
+  --color-accent-content: oklch(15% 0.02 230);
+  --color-info: oklch(72% 0.16 225);
+  --color-success: oklch(68% 0.17 160);
+  /* Shadcn Compat Tokens */
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.62 0.21 255);
+  --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -119,15 +166,15 @@ html {
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
+  --ring: oklch(0.62 0.21 255);
+  --chart-1: oklch(0.58 0.22 255);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary: oklch(0.58 0.22 255);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
@@ -149,14 +196,13 @@ html {
   }
 
   .glow-accent {
-    box-shadow: 0 0 24px 2px oklch(0.58 0.2 250 / 0.2);
+    box-shadow: 0 0 24px 2px oklch(0.58 0.2 250 / 0.22);
   }
 
   .glass-card {
-    @apply bg-white/75 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200/60 dark:border-white/10;
+    @apply bg-white/80 dark:bg-slate-900/55 backdrop-blur-md border border-slate-200/70 dark:border-white/10;
   }
 
-  /* Smooth GPU-composited micro-interaction utilities */
   .smooth-card {
     transition:
       transform 480ms var(--ease-smooth),
@@ -196,26 +242,6 @@ html {
   body {
     @apply bg-background text-foreground selection:bg-sky-500/30;
   }
-
-  /* Smooth native <details> accordion expansion in supporting browsers */
-  @supports (interpolate-size: allow-keywords) {
-    details {
-      interpolate-size: allow-keywords;
-    }
-    details::details-content {
-      transition:
-        height 380ms var(--ease-smooth),
-        opacity 320ms var(--ease-smooth),
-        content-visibility 380ms allow-discrete;
-      height: 0;
-      opacity: 0;
-      overflow: hidden;
-    }
-    details[open]::details-content {
-      height: auto;
-      opacity: 1;
-    }
-  }
 }
 
 @keyframes fadeInUp {
@@ -229,19 +255,10 @@ html {
   }
 }
 
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
-}
-
 @keyframes pulseGlow {
   0%, 100% {
-    opacity: 0.45;
-    transform: scale(0.98);
+    opacity: 0.55;
+    transform: scale(0.97);
   }
   50% {
     opacity: 1;
@@ -250,27 +267,7 @@ html {
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 780ms var(--ease-smooth) both;
-}
-
-.animate-hero-delay-1 {
-  animation: fadeInUp 760ms var(--ease-smooth) 70ms both;
-}
-
-.animate-hero-delay-2 {
-  animation: fadeInUp 780ms var(--ease-smooth) 150ms both;
-}
-
-.animate-hero-delay-3 {
-  animation: fadeInUp 800ms var(--ease-smooth) 230ms both;
-}
-
-.animate-hero-delay-4 {
-  animation: fadeInUp 820ms var(--ease-smooth) 310ms both;
-}
-
-.animate-gentle-float {
-  animation: gentleFloat 3.6s ease-in-out infinite;
+  animation: fadeInUp 760ms var(--ease-smooth) both;
 }
 
 .animate-pulse-glow {
@@ -278,9 +275,6 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

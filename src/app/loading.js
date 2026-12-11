@@ -9,10 +9,8 @@ export default function Loading() {
           </div>
         </div>
 
-        <div className="flex gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse-glow"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse-glow" style={{ animationDelay: "180ms" }}></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse-glow" style={{ animationDelay: "360ms" }}></div>
+        <div className="flex gap-2 items-center">
+          <span className="loading loading-dots loading-md text-primary" />
         </div>
       </div>
     </div>

@@ -1,7 +1,6 @@
 import React from "react";
 import { categories } from "src/app/data/data";
 import ProductCard from "../components/ProductCard";
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { COMPANY } from "src/lib/contacts";
 import Reveal from "src/components/Reveal";
@@ -80,12 +79,12 @@ export default async function CategoryDetailPage({ params }) {
       {/* Category Hero / Header */}
       <div className="bg-white dark:bg-slate-900 shadow-sm border-b border-slate-200/70 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-          <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6 font-medium">
-            <Link href="/categories" className="hover:text-blue-600 dark:hover:text-sky-400 transition">
-              Processes
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-slate-900 dark:text-slate-200">{category.name}</span>
+          <div className="breadcrumbs text-sm text-slate-500 dark:text-slate-400 mb-6 font-medium">
+            <ul>
+              <li><Link href="/" className="hover:text-blue-600 dark:hover:text-sky-400">Home</Link></li>
+              <li><Link href="/categories" className="hover:text-blue-600 dark:hover:text-sky-400">Processes</Link></li>
+              <li className="text-slate-900 dark:text-slate-200 font-semibold">{category.name}</li>
+            </ul>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-start gap-6">

@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "src/components/Footer";
 import { ThemeProvider } from "../context/ThemeContext";
+import SmoothScrollProvider from "../components/SmoothScrollProvider";
 import WhatsAppButton from "../components/WhatsAppButton";
 import Analytics from "src/components/Analytics";
 
@@ -112,11 +113,13 @@ export default function RootLayout({ children }) {
       <head />
       <body className="antialiased overflow-x-hidden">
         <ThemeProvider>
-          <Navbar />
-          {children}
-          <Footer />
-          <WhatsAppButton />
-          <Analytics />
+          <SmoothScrollProvider>
+            <Navbar />
+            {children}
+            <Footer />
+            <WhatsAppButton />
+            <Analytics />
+          </SmoothScrollProvider>
         </ThemeProvider>
 
         <script
