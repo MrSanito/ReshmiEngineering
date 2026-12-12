@@ -365,8 +365,8 @@ export default function HomeClient() {
             <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900">
               <div className="aspect-[4/3] overflow-hidden group">
                 <Image
-                  src="/categories/shafts.png"
-                  alt="Turned Shafts and Lathe Machining at Reshmi Engineering"
+                  src="/categories/dies.png"
+                  alt="Precision Machined Components, Blueprints, and Vernier Inspection at Reshmi Engineering"
                   width={800}
                   height={600}
                   quality={80}

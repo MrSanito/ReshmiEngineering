@@ -83,8 +83,8 @@ const AboutPage = () => {
             <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900">
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/Hero.jpg"
-                  alt="Reshmi Engineering Machining Center"
+                  src="/categories/misc.png"
+                  alt="Precision Leadscrews, Machined Housings, and Caliper Inspection at Reshmi Engineering"
                   fill
                   sizes="(max-width: 768px) 100vw, 600px"
                   className="object-cover"

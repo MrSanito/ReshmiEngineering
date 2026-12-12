@@ -50,7 +50,7 @@ export const categories = [
         "id": "facing",
         "name": "Facing",
         "price": "Custom Quote",
-        "image": "/products/cnc_turning.png",
+        "image": "/products/lathe_facing.jpg",
         "description": "Accurate perpendicular end-facing operations ensuring flat, square reference surfaces and exact part lengths.",
         "detailedDescription": "Facing establishes a true flat datum perpendicular to the rotational axis of cylindrical workpieces. Reshmi Engineering executes rough and finish facing passes on castings, forgings, and sawn bar stock for square mating faces and precise overall length control.",
         "specifications": {
@@ -91,7 +91,7 @@ export const categories = [
         "id": "step-turning",
         "name": "Step Turning",
         "price": "Custom Quote",
-        "image": "/categories/shafts.png",
+        "image": "/categories/hydraulics.png",
         "description": "Multi-diameter stepped shaft turning with crisp shoulder geometry for bearings, gears, and assemblies.",
         "detailedDescription": "Step turning produces multiple concentric diameters along a single shaft with square, chamfered, or radiused shoulders. Reshmi Engineering machines multi-step transmission shafts, spindles, and roller axles with accurate axial shoulder lengths.",
         "specifications": {
@@ -173,7 +173,7 @@ export const categories = [
         "id": "thread-cutting",
         "name": "Thread Cutting",
         "price": "Custom Quote",
-        "image": "/categories/misc.png",
+        "image": "/products/thread_cutting.jpg",
         "description": "Single-point external and internal lathe threading in Metric, UNC/UNF, BSP, ACME, and custom pitches.",
         "detailedDescription": "Reshmi Engineering cuts precision external and internal threads using single-point carbide and HSS threading tools on geared head lathes. From standard metric bolts and hydraulic BSP ports to heavy-duty ACME and square leadscrews, every thread is verified with pitch gauges.",
         "specifications": {
@@ -255,7 +255,7 @@ export const categories = [
         "id": "parting-cut-off",
         "name": "Parting / Cut-Off",
         "price": "Custom Quote",
-        "image": "/products/cnc_turning.png",
+        "image": "/categories/shafts.png",
         "description": "Clean lathe parting and cut-off operations separating finished turned components from bar stock with minimal kerf waste.",
         "detailedDescription": "Parting separates finished collars, spacers, rings, and pins cleanly from solid or tubular bar stock right on the lathe. Reshmi Engineering maintains rigid tool-post alignment and flood coolant to leave flat, pip-free parted faces.",
         "specifications": {
@@ -296,7 +296,7 @@ export const categories = [
         "id": "knurling",
         "name": "Knurling",
         "price": "Custom Quote",
-        "image": "/categories/misc.png",
+        "image": "/categories/pellet.png",
         "description": "Diamond and straight pattern knurling on cylindrical handles, thumbscrews, and press-fit shafts.",
         "detailedDescription": "Knurling cold-forms crisp, uniform diamond or straight grip patterns onto cylindrical surfaces for ergonomic handling or mechanical press-fit interference. Reshmi Engineering delivers sharp, non-flaking knurled textures across steel, brass, and aluminium parts.",
         "specifications": {
@@ -337,7 +337,7 @@ export const categories = [
         "id": "boring",
         "name": "Boring",
         "price": "Custom Quote",
-        "image": "/categories/rollers.png",
+        "image": "/categories/misc.png",
         "description": "Precision single-point internal diameter enlargement and alignment correction for housings, sleeves, and bushes.",
         "detailedDescription": "Internal boring enlarges drilled or cored holes to exact diameters while correcting ovality and centerline runout. Reshmi Engineering machines precision bearing bores, bronze sleeves, and flanged housings concentric with outer reference diameters.",
         "specifications": {
@@ -419,7 +419,7 @@ export const categories = [
         "id": "chamfering",
         "name": "Chamfering",
         "price": "Custom Quote",
-        "image": "/categories/shafts.png",
+        "image": "/products/surface_grinding.png",
         "description": "Clean 45° and custom-angle edge beveling and deburring for safe assembly, thread lead-in, and weld prep.",
         "detailedDescription": "Chamfering removes sharp machining burrs and adds uniform angled bevels on external diameters, bore entries, and shoulder corners. Reshmi Engineering applies precision chamfers to improve thread engagement, bearing installation, and worker handling safety.",
         "specifications": {
@@ -509,7 +509,7 @@ export const categories = [
         "id": "cnc-turning",
         "name": "CNC Turning",
         "price": "Custom Quote",
-        "image": "/products/cnc_turning.png",
+        "image": "/products/cnc_turning_center.jpg",
         "description": "High-speed computer-controlled turning for complex profiles, tight repeatability, and batch production.",
         "detailedDescription": "Reshmi Engineering's CNC turning centers deliver micron-level dimensional repeatability from single prototypes to high-volume production batches. Programmed toolpaths handle multi-diameter shafts, precision radii, threads, and grooves in a single continuous setup.",
         "specifications": {
@@ -591,7 +591,7 @@ export const categories = [
         "id": "cnc-milling",
         "name": "CNC Milling",
         "price": "Custom Quote",
-        "image": "/products/cnc_milling.png",
+        "image": "/products/vmc_machine.png",
         "description": "3-axis and multi-surface CNC vertical milling for prismatic blocks, slots, brackets, and precision housings.",
         "detailedDescription": "Our CNC milling services convert solid billets, castings, and plates into precision mechanical housings, brackets, slots, and mounting blocks. Reshmi Engineering runs high-speed CNC Vertical Machining Centers (VMCs) for clean surface finishes and accurate hole/feature locations.",
         "specifications": {
@@ -632,7 +632,7 @@ export const categories = [
         "id": "cnc-drilling",
         "name": "CNC Drilling",
         "price": "Custom Quote",
-        "image": "/products/vmc_machine.png",
+        "image": "/categories/dies.png",
         "description": "High-accuracy CNC coordinate hole patterns, peck drilling, counterboring, and countersinking.",
         "detailedDescription": "CNC drilling ensures exact center-to-center hole coordinates across complex flange bolt circles, manifold ports, and baseplates without marking errors. Reshmi Engineering performs spot drilling, high-speed carbide peck drilling, counterboring, and countersinking.",
         "specifications": {
@@ -673,7 +673,7 @@ export const categories = [
         "id": "cnc-boring",
         "name": "CNC Boring",
         "price": "Custom Quote",
-        "image": "/categories/cnc.png",
+        "image": "/categories/rollers.png",
         "description": "CNC precision fine boring for tight H7 bearing seats, coaxial bores, and high-roundness cylindrical cavities.",
         "detailedDescription": "CNC boring bars and micro-adjustable fine boring heads achieve strict H7 tolerances, perpendicular bore axes, and low cylindricity error on housings and turned sleeves. Reshmi Engineering handles both lathe ID boring and VMC precision boring.",
         "specifications": {
@@ -714,7 +714,7 @@ export const categories = [
         "id": "cnc-threading",
         "name": "CNC Threading",
         "price": "Custom Quote",
-        "image": "/categories/misc.png",
+        "image": "/products/thread_cutting.jpg",
         "description": "Synchronized CNC single-point turning threads and helical thread milling for metric, imperial, and NPT profiles.",
         "detailedDescription": "CNC threading synchronizes spindle encoder feedback with precision servo feed rates to cut flawless multi-pass external and internal threads. We produce Metric, UN, BSP, NPT, and custom multi-start threads as well as CNC thread-milled large bores.",
         "specifications": {
@@ -755,7 +755,7 @@ export const categories = [
         "id": "cnc-grooving",
         "name": "CNC Grooving",
         "price": "Custom Quote",
-        "image": "/categories/rollers.png",
+        "image": "/categories/hydraulics.png",
         "description": "CNC precision OD, ID, face, and undercut grooving with repeatable width, depth, and corner radii.",
         "detailedDescription": "CNC grooving executes multi-plunge and peck-grooving cycles with exact Z-axis shoulder positioning and X-axis diameter control. Reshmi Engineering machines precision O-ring glands, circlip slots, V-pulley grooves, and face sealing grooves.",
         "specifications": {
@@ -796,7 +796,7 @@ export const categories = [
         "id": "cnc-parting",
         "name": "CNC Parting",
         "price": "Custom Quote",
-        "image": "/products/cnc_turning.png",
+        "image": "/products/lathe_facing.jpg",
         "description": "Automated bar-fed CNC cut-off and back-chamfering for high-volume collars, bushings, and turned blanks.",
         "detailedDescription": "CNC parting integrates seamlessly at the end of automated turning cycles, incorporating OD edge breaks before cleanly severing finished components from bar stock. Ideal for consistent high-volume production runs.",
         "specifications": {
@@ -837,7 +837,7 @@ export const categories = [
         "id": "cnc-contour-machining",
         "name": "CNC Contour Machining",
         "price": "Custom Quote",
-        "image": "/products/cnc_milling.png",
+        "image": "/products/edm_machine.png",
         "description": "Continuous 2D & 3D CAM-driven contour machining for curved profiles, cams, molds, and organic surfaces.",
         "detailedDescription": "CNC contour machining interpolates simultaneous X, Y, and Z axes to sculpt complex curves, parabolic faces, cam profiles, and mold cavities directly from 3D CAD models. Reshmi Engineering uses fine ball-nose and bull-nose endmills for smooth blended surfaces.",
         "specifications": {
@@ -960,7 +960,7 @@ export const categories = [
         "id": "cnc-tapping",
         "name": "CNC Tapping",
         "price": "Custom Quote",
-        "image": "/products/vmc_machine.png",
+        "image": "/products/cnc_tapping.jpg",
         "description": "Rigid synchronized CNC tapping for blind and through threaded holes with zero thread-pitch distortion.",
         "detailedDescription": "Rigid CNC tapping synchronizes spindle rotation directly with Z-axis feed down to exact pitch tolerances, allowing clean internal threads in blind and through holes across steel, stainless steel, and aluminium plates.",
         "specifications": {
@@ -1042,7 +1042,7 @@ export const categories = [
         "id": "cnc-profiling",
         "name": "CNC Profiling",
         "price": "Custom Quote",
-        "image": "/products/edm_machine.png",
+        "image": "/image.png",
         "description": "Precision outer and inner CNC perimeter profiling for plates, cams, flanges, and intricate mechanical shapes.",
         "detailedDescription": "CNC profiling machines exact outer perimeters, cutouts, slots, and irregular shapes from solid plate or bar stock. Reshmi Engineering holds tight profile tolerances and smooth vertical wall finishes using climb milling and cutter-radius compensation.",
         "specifications": {
