@@ -4,28 +4,32 @@ import { COMPANY, getWhatsAppUrl } from "src/lib/contacts";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-950 text-slate-400 py-20 px-6 md:px-16 border-t border-white/10 relative overflow-hidden">
-      <div className="absolute top-0 left-1/4 w-72 h-72 bg-blue-600 opacity-[0.04] blur-[110px]"></div>
-      <div className="max-w-7xl mx-auto grid md:grid-cols-5 gap-12 border-b border-white/10 pb-12">
+    <footer className="bg-slate-950 text-slate-300 py-16 px-6 md:px-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-5 gap-10 border-b border-white/10 pb-12">
         {/* Brand Column */}
-        <div className="md:col-span-2">
-          <Link href="/" className="flex items-center gap-3 mb-6 group">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 text-white font-black text-xl shadow-lg ring-1 ring-white/20 smooth-btn group-hover:scale-105">
+        <div className="md:col-span-2 space-y-4">
+          <Link href="/" className="inline-flex items-center gap-2.5 group">
+            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-black text-lg shadow-sm group-hover:bg-blue-500 transition-colors">
               R
             </div>
             <span className="text-xl font-bold tracking-tight text-white">
               {COMPANY.name}
             </span>
           </Link>
-          <p className="text-base leading-relaxed mb-6 font-light max-w-md text-slate-400">
+          <p className="text-sm leading-relaxed max-w-md text-slate-400">
             Contract lathe job work and precision CNC machining for custom shafts, sleeves, housings, threads, and multi-axis industrial parts.
+          </p>
+          <p className="text-xs font-medium text-slate-400">
+            Shop Hours: <span className="text-slate-200">{COMPANY.hours}</span>
           </p>
         </div>
 
         {/* Machining Processes */}
         <div>
-          <h3 className="text-white font-semibold mb-4">Divisions</h3>
-          <ul className="space-y-2.5 text-sm">
+          <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+            Divisions
+          </h3>
+          <ul className="space-y-2.5 text-sm text-slate-400">
             <li>
               <Link href="/categories/lathe-machine-processes" className="hover:text-sky-400 transition-colors">
                 Lathe Machine Processes
@@ -51,8 +55,8 @@ const Footer = () => {
                 CNC Multi-Axis Machining
               </Link>
             </li>
-            <li className="pt-2">
-              <Link href="/categories" className="text-sky-400 font-medium hover:underline inline-flex items-center gap-1">
+            <li className="pt-1">
+              <Link href="/categories" className="text-sky-400 font-semibold hover:underline inline-flex items-center gap-1">
                 All 27 Processes &rarr;
               </Link>
             </li>
@@ -61,8 +65,10 @@ const Footer = () => {
 
         {/* Company */}
         <div>
-          <h3 className="text-white font-semibold mb-4">Navigation</h3>
-          <ul className="space-y-2.5 text-sm">
+          <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+            Navigation
+          </h3>
+          <ul className="space-y-2.5 text-sm text-slate-400">
             <li>
               <Link href="/" className="hover:text-sky-400 transition-colors">Home</Link>
             </li>
@@ -80,27 +86,33 @@ const Footer = () => {
 
         {/* Contact info column */}
         <div>
-          <h3 className="text-white font-semibold mb-4">Direct Lines</h3>
+          <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+            Direct Lines
+          </h3>
           <ul className="space-y-4 text-sm">
             <li className="flex flex-col gap-1.5">
-              <span className="text-xs uppercase tracking-widest text-slate-500 font-semibold">Call Us</span>
+              <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                Call Us
+              </span>
               {COMPANY.phones.map((phone) => (
                 <a
                   key={phone.href}
                   href={phone.href}
-                  className="text-white text-base font-medium hover:text-sky-400 transition-colors tracking-wide"
+                  className="text-white text-sm font-medium hover:text-sky-400 transition-colors tabular-nums"
                 >
                   {phone.display}
                 </a>
               ))}
             </li>
             <li className="flex flex-col gap-1">
-              <span className="text-xs uppercase tracking-widest text-slate-500 font-semibold">WhatsApp</span>
+              <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                WhatsApp
+              </span>
               <a
                 href={getWhatsAppUrl("Hi Reshmi Engineering, I have a machining inquiry.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-400 text-base font-medium hover:text-emerald-300 transition-colors flex items-center gap-2"
+                className="text-emerald-400 text-sm font-semibold hover:text-emerald-300 transition-colors inline-flex items-center gap-1.5"
               >
                 Chat on WhatsApp &rarr;
               </a>
@@ -110,9 +122,9 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center pt-6 text-sm text-slate-500">
-        <p>© 2026 {COMPANY.name}. All rights reserved.</p>
-        <div className="flex gap-6 mt-4 md:mt-0">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 text-xs sm:text-sm text-slate-400">
+        <p>&copy; 2026 {COMPANY.name}. All rights reserved.</p>
+        <div className="flex gap-6">
           <Link href="/about" className="hover:text-white transition-colors">Quality Standards</Link>
           <Link href="/categories" className="hover:text-white transition-colors">Process Catalog</Link>
           <Link href="/contact" className="hover:text-white transition-colors">Request Quote</Link>

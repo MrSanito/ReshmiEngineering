@@ -1,30 +1,51 @@
 "use client";
 
-import React from "react";
-import { Share2 } from "lucide-react";
+import React, { useState } from "react";
+import { Check, Share2 } from "lucide-react";
 
 export default function ShareButton({ productName }) {
-  const handleShare = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
     if (navigator.share) {
-      navigator.share({
-        title: productName,
-        url: window.location.href,
-      }).catch((err) => {
-        console.error("Error sharing:", err);
-      });
-    } else {
-      // Fallback: Copy to clipboard
-      navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
+      try {
+        await navigator.share({
+          title: productName,
+          url: window.location.href,
+        });
+        return;
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch (err) {
+      console.error("Failed to copy link:", err);
     }
   };
 
   return (
     <button
+      type="button"
       onClick={handleShare}
-      className="flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white px-8 py-4 rounded-2xl font-bold text-lg smooth-btn hover:-translate-y-0.5 active:scale-95 w-full sm:w-auto"
+      aria-live="polite"
+      className="inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-white/15 px-5 py-3.5 rounded-xl font-semibold text-sm smooth-btn active:scale-[0.98] w-full sm:w-auto"
     >
-      <Share2 className="w-5 h-5" /> Share
+      {copied ? (
+        <>
+          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          Link Copied
+        </>
+      ) : (
+        <>
+          <Share2 className="w-4 h-4" />
+          Share Spec
+        </>
+      )}
     </button>
   );
 }

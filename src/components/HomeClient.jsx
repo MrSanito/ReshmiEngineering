@@ -9,7 +9,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import LeadForm from "src/components/LeadForm";
 import { categories } from "src/app/data/data";
 import { COMPANY, getWhatsAppUrl } from "src/lib/contacts";
-import { ArrowRight, CheckCircle2, Layers, Gauge, Phone, Ruler } from "lucide-react";
+import { ArrowRight, CheckCircle2, Layers, Gauge, Phone, Ruler, MessageCircle } from "lucide-react";
 
 const featuredProcessIds = [
   "turning",
@@ -53,21 +53,25 @@ const highlights = [
   },
 ];
 
+const shopLedger = [
+  { label: "Conventional Lathe", value: "12 Operations" },
+  { label: "CNC Machining", value: "15 Operations" },
+  { label: "CNC Repeatability", value: "±0.005 mm" },
+  { label: "Order Volume", value: "1 – 10,000+ pcs" },
+];
+
 const workflowSteps = [
   {
-    step: "01",
     title: "Send Drawing or Sample",
     desc: "Share dimensions, material grade, and batch size via WhatsApp or phone.",
   },
   {
-    step: "02",
     title: "Lathe & CNC Process Planning",
-    desc: "Selecting conventional lathe or CNC toolpaths for fastest cycle & tight fit.",
+    desc: "Select conventional lathe or CNC toolpaths for tight fit and predictable cycle time.",
   },
   {
-    step: "03",
     title: "Machining & Gauge Inspection",
-    desc: "Checked across micrometers, bore gauges, and Go/No-Go threads prior to dispatch.",
+    desc: "Checked with micrometers, bore gauges, and Go/No-Go threads prior to dispatch.",
   },
 ];
 
@@ -75,16 +79,16 @@ const heroContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+    transition: { staggerChildren: 0.07, delayChildren: 0.04 },
   },
 };
 
 const heroItem = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -95,16 +99,16 @@ export default function HomeClient() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
 
   return (
     <>
-      {/* Parallax Industrial Hero */}
+      {/* Industrial Workshop Hero */}
       <section
         ref={heroRef}
         id="HeroSection"
-        className="relative min-h-[92vh] flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950"
+        className="relative min-h-[86vh] flex items-center pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950 border-b border-white/10"
       >
         <motion.div
           style={{ y: heroY, scale: heroScale }}
@@ -119,9 +123,8 @@ export default function HomeClient() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/35"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40"></div>
-          <div className="absolute inset-0 grid-pattern opacity-20"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/88 to-slate-950/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
         </motion.div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full">
@@ -129,164 +132,161 @@ export default function HomeClient() {
             variants={heroContainer}
             initial="hidden"
             animate="visible"
-            className="max-w-3xl"
+            className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end"
           >
-            <motion.div variants={heroItem} className="mb-6">
-              <span className="badge badge-info badge-outline gap-2 px-4 py-3.5 text-xs font-bold uppercase tracking-[0.2em] bg-sky-500/10 text-sky-300 border-sky-400/35">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                Lathe &amp; CNC Job Work Specialists
-              </span>
-            </motion.div>
-
-            <motion.h1
-              variants={heroItem}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight mb-6"
-            >
-              Turning Raw Metal <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500">
-                Into Exact Parts.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={heroItem}
-              className="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed font-light mb-10"
-            >
-              From conventional lathe turning, taper cuts, knurling, and thread cutting to multi-axis CNC contouring, pocketing, and rigid tapping—built to fit right the first time.
-            </motion.p>
-
-            <motion.div
-              variants={heroItem}
-              className="flex flex-wrap items-center gap-4 mb-12"
-            >
-              <Link
-                href="/categories"
-                className="btn btn-primary btn-lg rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 border-0 px-8 text-base font-bold text-white shadow-xl shadow-blue-600/25 group"
+            <div className="lg:col-span-7 space-y-6">
+              <motion.h1
+                variants={heroItem}
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.06] tracking-[-0.025em] text-balance"
               >
-                Explore 27 Processes
-                <ArrowRight className="w-5 h-5 smooth-link group-hover:translate-x-1" />
-              </Link>
+                Turning Raw Metal{" "}
+                <span className="text-sky-400 block sm:inline">Into Exact Parts.</span>
+              </motion.h1>
 
-              <button
-                onClick={() => setOpen(true)}
-                className="btn btn-outline btn-lg rounded-xl border-white/25 bg-white/10 backdrop-blur-md px-8 text-base font-bold text-white hover:bg-white/20 hover:border-white/40"
+              <motion.p
+                variants={heroItem}
+                className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed"
               >
-                Get Quick Quote
-              </button>
+                From conventional lathe turning, taper cuts, knurling, and thread cutting to multi-axis CNC contouring, pocketing, and rigid tapping—built to fit right the first time.
+              </motion.p>
 
-              <a
-                href={COMPANY.phones[0].href}
-                className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-sky-300 hover:text-white smooth-link"
+              <motion.div
+                variants={heroItem}
+                className="flex flex-wrap items-center gap-3.5 pt-2"
               >
-                <Phone className="w-4 h-4" />
-                {COMPANY.phones[0].display}
-              </a>
-            </motion.div>
+                <Link
+                  href="/categories"
+                  className="h-12 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm sm:text-base font-semibold inline-flex items-center gap-2 shadow-lg shadow-slate-950/30 smooth-btn group"
+                >
+                  Explore 27 Processes
+                  <ArrowRight className="w-4 h-4 smooth-link group-hover:translate-x-1" />
+                </Link>
 
-            {/* DaisyUI Stats Spec Ribbon */}
-            <motion.div variants={heroItem}>
-              <div className="stats stats-vertical sm:stats-horizontal bg-slate-900/75 backdrop-blur-md border border-white/10 shadow-2xl w-full rounded-2xl text-white">
-                <div className="stat px-5 py-4 border-white/10">
-                  <div className="stat-value text-2xl text-white">12</div>
-                  <div className="stat-desc text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
-                    Lathe Processes
-                  </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(true)}
+                  className="h-12 px-6 rounded-xl border border-white/25 bg-slate-900/75 hover:bg-slate-800 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center backdrop-blur-md smooth-btn"
+                >
+                  Get Quick Quote
+                </button>
+
+                <a
+                  href={COMPANY.phones[0].href}
+                  className="inline-flex items-center gap-2 px-3 py-2.5 text-sm font-semibold text-sky-300 hover:text-white smooth-link tabular-nums"
+                >
+                  <Phone className="w-4 h-4" />
+                  {COMPANY.phones[0].display}
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Shop Specification Ledger */}
+            <motion.div variants={heroItem} className="lg:col-span-5">
+              <div className="bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300 whitespace-nowrap">
+                    Shop Floor Capacity
+                  </span>
+                  <span className="text-xs text-slate-300 font-medium whitespace-nowrap">
+                    {COMPANY.hours}
+                  </span>
                 </div>
-                <div className="stat px-5 py-4 border-white/10">
-                  <div className="stat-value text-2xl text-sky-400">15</div>
-                  <div className="stat-desc text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
-                    CNC Processes
-                  </div>
-                </div>
-                <div className="stat px-5 py-4 border-white/10">
-                  <div className="stat-value text-2xl text-white">±0.005mm</div>
-                  <div className="stat-desc text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
-                    CNC Repeatability
-                  </div>
-                </div>
-                <div className="stat px-5 py-4 border-white/10">
-                  <div className="stat-value text-2xl text-cyan-400">1 – 10k+</div>
-                  <div className="stat-desc text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
-                    Batch Flexibility
-                  </div>
-                </div>
+                <dl className="divide-y divide-white/10">
+                  {shopLedger.map((row) => (
+                    <div key={row.label} className="py-3 flex items-center justify-between gap-4">
+                      <dt className="text-sm text-slate-300">{row.label}</dt>
+                      <dd className="text-sm sm:text-base font-bold text-white tabular-nums">
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Workshop Pillars Strip */}
+      {/* Workshop Capabilities Band */}
       <section
         id="Services_Section"
-        className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200/70 dark:border-white/5 transition-colors duration-300"
+        className="py-18 sm:py-22 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-white/10 transition-colors duration-300"
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {highlights.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.title} delay={idx * 70}>
-                <motion.div
-                  whileHover={{ y: -5 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="card h-full bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/70 dark:border-white/10 shadow-sm hover:shadow-xl hover:border-blue-500/35"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-800/40 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-blue-600 dark:text-sky-400" />
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <Reveal className="lg:col-span-5 space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight text-balance">
+              Built for Drawing-to-Part Execution
+            </h2>
+            <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
+              Every job is reviewed against print tolerances, concentricity targets, and alloy machinability before setup starts on the lathe or CNC floor.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-sky-400 hover:underline"
+              >
+                Review Shop Standards
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="lg:col-span-7 divide-y divide-slate-200 dark:divide-white/10 border-y border-slate-200 dark:border-white/10">
+            {highlights.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <Reveal key={item.title} delay={idx * 50}>
+                  <div className="py-5 flex items-start gap-4 sm:gap-5">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-sky-400/20 flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-5 h-5 text-blue-600 dark:text-sky-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed max-w-xl">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </motion.div>
-              </Reveal>
-            );
-          })}
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Interactive Division Filter + Complete 27-Process Directory */}
       <ProductCategories />
 
-      {/* Direct Quote Blueprint Strip */}
-      <section className="relative py-24 bg-slate-950 text-white overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-blue-600/15 blur-[130px] rounded-full translate-x-1/3 -translate-y-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-1/3 h-full bg-cyan-500/10 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/3"></div>
-        <div className="absolute inset-0 grid-pattern opacity-15"></div>
-
-        <Reveal className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          <span className="badge badge-info badge-outline text-xs font-bold uppercase tracking-[0.2em] mb-5 px-3 py-2.5 text-sky-300 border-sky-400/30">
-            Fast Drawing Review
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">
+      {/* Direct Quote Strip */}
+      <section className="py-20 bg-slate-950 text-white border-y border-white/10">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-balance">
             Have a Technical Print or Sample Part?
           </h2>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Send your dimensions, alloy specification, or CAD model for quick lathe or CNC job work pricing and lead-time estimation.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <motion.button
-              whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="btn btn-primary btn-lg rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 border-0 text-white font-bold px-8 shadow-xl shadow-blue-600/25 group"
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <button
+              type="button"
+              className="w-full sm:w-auto h-12 px-7 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 shadow-sm smooth-btn group"
               onClick={() => setOpen(true)}
             >
               Submit Inquiry Form
-              <ArrowRight className="w-5 h-5 smooth-link group-hover:translate-x-1" />
-            </motion.button>
-            <motion.a
-              whileHover={{ scale: 1.03, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+              <ArrowRight className="w-4 h-4 smooth-link group-hover:translate-x-1" />
+            </button>
+            <a
               href={getWhatsAppUrl("Hi Reshmi Engineering, I'd like a quote for Lathe / CNC machining.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-lg rounded-xl bg-white/10 hover:bg-white/20 border-white/25 text-white font-bold px-8"
+              className="w-full sm:w-auto h-12 px-7 rounded-xl border border-white/25 bg-slate-900 hover:bg-slate-800 text-white text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 smooth-btn tabular-nums"
             >
-              WhatsApp +91 63516 85210
-            </motion.a>
+              <MessageCircle className="w-4 h-4 text-emerald-400" />
+              WhatsApp {COMPANY.phones[0].display}
+            </a>
           </div>
 
           <LeadForm open={open} onOpenChange={setOpen} />
@@ -294,135 +294,129 @@ export default function HomeClient() {
       </section>
 
       {/* Featured Operations Grid */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/80 dark:bg-slate-900/40 transition-colors duration-300 border-y border-slate-200/70 dark:border-white/5">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900/40 transition-colors duration-300 border-b border-slate-200 dark:border-white/10">
         <div className="max-w-7xl mx-auto">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <span className="text-blue-600 dark:text-sky-400 font-bold uppercase tracking-widest text-xs mb-2 block">
-                Popular Operations
-              </span>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight text-balance">
                 Featured Machining Processes
               </h2>
-              <p className="mt-3 text-slate-600 dark:text-slate-400 text-base max-w-2xl">
+              <p className="mt-2.5 text-slate-600 dark:text-slate-400 text-base max-w-2xl">
                 Key lathe and CNC capabilities trusted for shafts, bushings, flanges, threads, and complex machined parts.
               </p>
             </div>
             <Link
               href="/categories"
-              className="btn btn-ghost text-blue-600 dark:text-sky-400 font-bold"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-sky-400 hover:underline shrink-0"
             >
-              View All 27 Processes &rarr;
+              View All 27 Processes
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProcesses.map((process, idx) => (
-              <Reveal key={process.id} delay={(idx % 4) * 65}>
-                <motion.div
-                  whileHover={{ y: -6 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="h-full"
+              <Reveal key={process.id} delay={(idx % 4) * 50}>
+                <Link
+                  href={`/products/${process.id}`}
+                  className="group h-full bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-white/10 hover:border-blue-500/50 shadow-sm hover:shadow-lg smooth-card flex flex-col"
                 >
-                  <Link
-                    href={`/products/${process.id}`}
-                    className="card group h-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-white/10 hover:border-blue-500/50 shadow-sm hover:shadow-xl smooth-card flex flex-col"
-                  >
-                    <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-5">
-                      <Image
-                        src={process.image || "/Hero.jpg"}
-                        alt={process.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
-                        className="object-cover smooth-img group-hover:scale-105"
-                      />
-                      <div className="badge badge-sm bg-slate-950/85 backdrop-blur-md text-sky-300 border-white/15 absolute top-3 left-3 font-bold uppercase text-[10px]">
-                        {process.categoryName}
-                      </div>
-                    </div>
+                  <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4">
+                    <Image
+                      src={process.image || "/Hero.jpg"}
+                      alt={process.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
+                      className="object-cover smooth-img group-hover:scale-105"
+                    />
+                    <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-sm text-sky-300 border border-white/15 font-semibold text-[11px]">
+                      {process.categoryName}
+                    </span>
+                  </div>
 
-                    <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 smooth-link line-clamp-1">
-                      {process.name}
-                    </h3>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1.5 group-hover:text-blue-600 dark:group-hover:text-sky-400 smooth-link line-clamp-1">
+                    {process.name}
+                  </h3>
 
-                    <p className="text-slate-600 dark:text-slate-400 text-sm mb-5 line-clamp-2 leading-relaxed">
-                      {process.description}
-                    </p>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2 leading-relaxed">
+                    {process.description}
+                  </p>
 
-                    <div className="mt-auto pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                        Custom Quote
-                      </span>
-                      <span className="text-blue-600 dark:text-sky-400 text-sm font-bold flex items-center gap-1 smooth-link group-hover:translate-x-1">
-                        Specs &rarr;
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
+                  <div className="mt-auto pt-3 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      Custom Quote
+                    </span>
+                    <span className="text-blue-600 dark:text-sky-400 text-sm font-semibold inline-flex items-center gap-1 smooth-link group-hover:translate-x-0.5">
+                      Specs
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* DaisyUI Steps + Framer Motion Shop Workflow */}
-      <section className="bg-white dark:bg-slate-950 py-24 px-6 md:px-12 lg:px-20 transition-colors duration-300">
-        <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
-          <Reveal className="relative order-2 lg:order-1">
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-white/10 group">
-              <Image
-                src="/categories/shafts.png"
-                alt="Turned Shafts and Lathe Machining at Reshmi Engineering"
-                width={800}
-                height={600}
-                quality={75}
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="w-full h-full object-cover smooth-img group-hover:scale-105"
-              />
+      {/* Shop Workflow */}
+      <section className="bg-white dark:bg-slate-950 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+        <div className="grid lg:grid-cols-12 gap-12 items-center max-w-7xl mx-auto">
+          <Reveal className="lg:col-span-6 order-2 lg:order-1">
+            <div className="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900">
+              <div className="aspect-[4/3] overflow-hidden group">
+                <Image
+                  src="/categories/shafts.png"
+                  alt="Turned Shafts and Lathe Machining at Reshmi Engineering"
+                  width={800}
+                  height={600}
+                  quality={80}
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="w-full h-full object-cover smooth-img group-hover:scale-105"
+                />
+              </div>
+              <div className="px-5 py-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-xs sm:text-sm">
+                <span className="font-semibold text-slate-900 dark:text-white">
+                  Dual Shop Floor: Lathe + CNC
+                </span>
+                <span className="text-slate-600 dark:text-slate-400">
+                  Single spares to batch runs
+                </span>
+              </div>
             </div>
-            <motion.div
-              whileHover={{ scale: 1.04 }}
-              transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              className="absolute -bottom-5 -right-4 sm:-right-6 bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-6 rounded-2xl shadow-2xl"
-            >
-              <div className="text-xs font-bold uppercase tracking-widest text-sky-100 mb-1">Dual Shop Floor</div>
-              <div className="text-2xl font-black">Lathe + CNC</div>
-            </motion.div>
           </Reveal>
 
-          <Reveal delay={100} className="order-1 lg:order-2">
-            <span className="text-blue-600 dark:text-sky-400 font-bold uppercase tracking-widest text-xs mb-3 block">
-              Shop Workflow
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight">
+          <Reveal delay={80} className="lg:col-span-6 order-1 lg:order-2">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight text-balance">
               Consistent Tolerances from First Off to Batch Completion
             </h2>
             <p className="text-slate-600 dark:text-slate-400 mb-8 text-base leading-relaxed">
               Reshmi Engineering pairs skilled conventional lathe setups with repeatable CNC machining programs so every component matches your assembly fit without rework.
             </p>
 
-            <ul className="steps steps-vertical w-full mb-10">
-              {workflowSteps.map((w) => (
-                <li key={w.step} data-content={w.step} className="step step-primary text-left">
-                  <motion.div
-                    whileHover={{ x: 6 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                    className="w-full text-left p-4 my-1.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-white/5 hover:border-blue-500/35"
-                  >
+            <ol className="space-y-4 mb-8">
+              {workflowSteps.map((w, idx) => (
+                <li
+                  key={w.title}
+                  className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                    {idx + 1}
+                  </span>
+                  <div>
                     <h3 className="font-bold text-slate-900 dark:text-white text-base">
                       {w.title}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
                       {w.desc}
                     </p>
-                  </motion.div>
+                  </div>
                 </li>
               ))}
-            </ul>
+            </ol>
 
             <Link
               href="/about"
-              className="btn btn-lg rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-blue-600 hover:text-white border-0 font-bold px-8 group"
+              className="h-11 px-6 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-blue-600 dark:hover:bg-blue-600 dark:hover:text-white font-semibold text-sm inline-flex items-center gap-2 smooth-btn group"
             >
               More About Reshmi Engineering
               <ArrowRight className="w-4 h-4 smooth-link group-hover:translate-x-1" />

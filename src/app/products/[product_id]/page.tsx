@@ -1,6 +1,6 @@
 import React from "react";
 import { categories } from "src/app/data/data";
-import { CheckCircle2, Factory, ShieldCheck, Zap } from "lucide-react";
+import { CheckCircle2, Factory, Ruler, ShieldCheck, Zap, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -77,101 +77,107 @@ export default async function ProductDetailPage({ params }) {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950 transition-colors duration-300 pt-24 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* DaisyUI Breadcrumb */}
-        <div className="breadcrumbs text-sm text-slate-500 dark:text-slate-400 mb-10 font-medium">
-          <ul>
+        <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400 mb-8 font-medium">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li><Link href="/" className="hover:text-blue-600 dark:hover:text-sky-400">Home</Link></li>
+            <li aria-hidden="true" className="text-slate-400">/</li>
             <li><Link href="/categories" className="hover:text-blue-600 dark:hover:text-sky-400">Processes</Link></li>
+            <li aria-hidden="true" className="text-slate-400">/</li>
             <li><Link href={`/categories/${category.id}`} className="hover:text-blue-600 dark:hover:text-sky-400">{category.name}</Link></li>
-            <li className="text-slate-900 dark:text-slate-100 font-bold">{product.name}</li>
-          </ul>
-        </div>
+            <li aria-hidden="true" className="text-slate-400">/</li>
+            <li className="text-slate-900 dark:text-slate-100 font-semibold">{product.name}</li>
+          </ol>
+        </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
-          {/* Left Column: Image & Highlights */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-16">
+          {/* Left Column: Image & Shop Floor Assurances */}
           <div className="lg:col-span-5">
-            <div className="sticky top-28">
-              <div className="relative aspect-square bg-slate-50 dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/70 dark:border-slate-800 shadow-inner group">
+            <div className="lg:sticky lg:top-24 space-y-5">
+              <div className="relative aspect-square bg-slate-50 dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 group">
                 <Image
                   src={product.image || "/Hero.jpg"}
                   alt={product.name}
                   fill
-                  className="object-contain p-8 smooth-img group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover smooth-img group-hover:scale-105"
                   priority
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-4 mt-8">
-                <div className="flex flex-col items-center p-4 bg-blue-50 dark:bg-blue-950/30 rounded-2xl border border-blue-100 dark:border-blue-900/40">
-                  <ShieldCheck className="w-6 h-6 text-blue-600 dark:text-sky-400 mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400">Gauge Checked</span>
-                </div>
-                <div className="flex flex-col items-center p-4 bg-blue-50 dark:bg-blue-950/30 rounded-2xl border border-blue-100 dark:border-blue-900/40">
-                  <Factory className="w-6 h-6 text-blue-600 dark:text-sky-400 mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400">In-House Shop</span>
-                </div>
-                <div className="flex flex-col items-center p-4 bg-blue-50 dark:bg-blue-950/30 rounded-2xl border border-blue-100 dark:border-blue-900/40">
-                  <Zap className="w-6 h-6 text-blue-600 dark:text-sky-400 mb-2" />
-                  <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400">Fast Lead Time</span>
-                </div>
-              </div>
+              <ul className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900 divide-y divide-slate-200 dark:divide-white/10">
+                <li className="px-4 py-3.5 flex items-center gap-3 text-sm">
+                  <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0" />
+                  <span className="font-semibold text-slate-900 dark:text-white">Gauge &amp; Micrometer Verified</span>
+                </li>
+                <li className="px-4 py-3.5 flex items-center gap-3 text-sm">
+                  <Factory className="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0" />
+                  <span className="font-semibold text-slate-900 dark:text-white">In-House Lathe &amp; CNC Floor</span>
+                </li>
+                <li className="px-4 py-3.5 flex items-center gap-3 text-sm">
+                  <Zap className="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0" />
+                  <span className="font-semibold text-slate-900 dark:text-white">Prototypes to Batch Runs</span>
+                </li>
+              </ul>
             </div>
           </div>
 
           {/* Right Column: Details */}
           <div className="lg:col-span-7">
-            <div className="mb-8 pb-8 border-b border-slate-200/70 dark:border-slate-800">
-              <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-sky-400 text-xs font-bold rounded-full uppercase tracking-widest mb-4">
-                {category.name}
-              </span>
-              <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
+            <div className="mb-8 pb-8 border-b border-slate-200 dark:border-white/10">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <Link
+                  href={`/categories/${category.id}`}
+                  className="px-3 py-1 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-sky-400/25 text-blue-700 dark:text-sky-300 text-xs font-semibold rounded-full"
+                >
+                  {category.name}
+                </Link>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Available for Job Work
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white mb-5 leading-tight tracking-tight text-balance">
                 {product.name}
               </h1>
-              <div className="flex items-center gap-6 text-sm text-slate-500 dark:text-slate-400 mb-6 font-medium">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                  Available for Job Work
-                </div>
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700" />
-                <span>ID: {product.id}</span>
-              </div>
-              <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed italic border-l-4 border-blue-600 pl-6 py-2">
-                &ldquo;{product.description}&rdquo;
+
+              <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
+                {product.description}
               </p>
             </div>
 
             {product.detailedDescription && (
-              <section className="mb-16">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
-                  <div className="w-2 h-8 bg-blue-600 rounded-full" />
+              <section className="mb-12">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
                   Process Overview
                 </h2>
-                <div className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5 max-w-[68ch]">
                   {product.detailedDescription}
-                </div>
-                <div className="p-4 bg-blue-50 dark:bg-blue-950/30 border-l-4 border-blue-600 rounded-r-2xl">
-                  <p className="text-sm font-bold text-blue-900 dark:text-sky-300">
-                    Custom Print Support: Send CAD files, sketches, or sample components for custom diameters, threads, and batch sizing.
+                </p>
+                <div className="p-4 sm:p-5 bg-blue-50/80 dark:bg-blue-950/35 border border-blue-200 dark:border-sky-500/25 rounded-2xl flex items-start gap-3">
+                  <Ruler className="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" />
+                  <p className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+                    <strong className="font-bold text-slate-900 dark:text-white">Custom Print Support:</strong>{" "}
+                    Send CAD files (STEP/DXF), PDF drawings, or sample components for custom diameters, threads, and batch sizing.
                   </p>
                 </div>
               </section>
             )}
 
             {product.specifications && (
-              <section className="mb-16">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
-                  <div className="w-2 h-8 bg-blue-600 rounded-full" />
+              <section className="mb-12">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 tracking-tight">
                   Technical Capabilities
                 </h2>
-                <div className="bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden">
-                  <table className="table table-zebra w-full text-left">
-                    <tbody>
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
+                  <table className="w-full text-left border-collapse">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/10">
                       {Object.entries(product.specifications).map(([key, value]) => (
-                        <tr key={key}>
-                          <th className="px-6 py-5 text-sm font-bold text-slate-500 dark:text-slate-400 w-1/3">
+                        <tr key={key} className="odd:bg-slate-50/70 dark:odd:bg-slate-950/40">
+                          <th className="px-5 py-4 text-sm font-semibold text-slate-600 dark:text-slate-400 w-2/5 align-top">
                             {key}
                           </th>
-                          <td className="px-6 py-5 text-sm font-bold text-slate-900 dark:text-white">
+                          <td className="px-5 py-4 text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
                             {String(value)}
                           </td>
                         </tr>
@@ -182,20 +188,17 @@ export default async function ProductDetailPage({ params }) {
               </section>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
               {product.features && (
                 <section>
-                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
-                    <div className="w-2 h-8 bg-blue-600 rounded-full" />
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
                     Key Highlights
                   </h2>
-                  <ul className="space-y-4">
+                  <ul className="space-y-3">
                     {product.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-4">
-                        <div className="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                        </div>
-                        <span className="text-slate-600 dark:text-slate-300 font-medium">{feature}</span>
+                      <li key={idx} className="flex items-start gap-3">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" />
+                        <span className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -204,15 +207,14 @@ export default async function ProductDetailPage({ params }) {
 
               {product.applications && (
                 <section>
-                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-3">
-                    <div className="w-2 h-8 bg-blue-600 rounded-full" />
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
                     Typical Components
                   </h2>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap gap-2">
                     {product.applications.map((app, idx) => (
                       <span
                         key={idx}
-                        className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-700"
+                        className="px-3.5 py-2 bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-sm font-medium rounded-xl border border-slate-200 dark:border-white/10"
                       >
                         {app}
                       </span>
@@ -223,56 +225,46 @@ export default async function ProductDetailPage({ params }) {
             </div>
 
             {/* Process Commitment Section */}
-            <section className="mt-20 pt-16 border-t border-slate-200/70 dark:border-slate-800">
-              <div className="flex flex-col md:flex-row gap-12 items-start">
-                <div className="md:w-1/3">
-                  <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white leading-tight mb-4">
-                    Precision <span className="text-blue-600 dark:text-sky-400">{category.name}</span>
-                  </h2>
-                  <div className="w-20 h-1.5 bg-blue-600 rounded-full mb-8" />
-                  <p className="text-slate-500 dark:text-slate-400 font-medium">
-                    Reshmi Engineering delivers dependable {product.name.toLowerCase()} machining from single samples to full batch orders.
-                  </p>
-                </div>
-
-                <div className="md:w-2/3 space-y-6">
-                  <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-[2.5rem] border border-slate-200/70 dark:border-slate-800">
-                    <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                      At <strong>Reshmi Engineering</strong>, every <strong>{product.name}</strong> setup is calibrated for clean chip evacuation, consistent surface finish, and reliable fitment across our <strong>{category.name}</strong> division.
-                    </p>
-                    <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Need custom job work or rapid quoting? Call us directly on{" "}
-                      {COMPANY.phones.map((p, i) => (
-                        <React.Fragment key={p.href}>
-                          {i > 0 && " / "}
-                          <a href={p.href} className="text-blue-600 dark:text-sky-400 font-semibold hover:underline">
-                            {p.display}
-                          </a>
-                        </React.Fragment>
-                      ))}{" "}
-                      for drawing review and dispatch schedules.
-                    </p>
-                  </div>
-                </div>
+            <section className="mt-12 pt-10 border-t border-slate-200 dark:border-white/10">
+              <div className="bg-slate-50 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                  Precision {category.name}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  At <strong className="text-slate-900 dark:text-white">Reshmi Engineering</strong>, every{" "}
+                  <strong className="text-slate-900 dark:text-white">{product.name}</strong> setup is calibrated for clean chip evacuation, consistent surface finish, and reliable fitment from single samples to batch orders.
+                </p>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Call directly on{" "}
+                  {COMPANY.phones.map((p, i) => (
+                    <React.Fragment key={p.href}>
+                      {i > 0 && " / "}
+                      <a href={p.href} className="text-blue-600 dark:text-sky-400 font-semibold hover:underline tabular-nums">
+                        {p.display}
+                      </a>
+                    </React.Fragment>
+                  ))}{" "}
+                  for drawing review and dispatch schedules.
+                </p>
               </div>
             </section>
 
             {product.faqs && product.faqs.length > 0 && (
-              <section className="mt-20 pt-16 border-t border-slate-200/70 dark:border-slate-800">
-                <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-8">
+              <section className="mt-12 pt-10 border-t border-slate-200 dark:border-white/10">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight">
                   Frequently Asked Questions
                 </h2>
                 <div className="space-y-3">
                   {product.faqs.map((faq, idx) => (
                     <div
                       key={idx}
-                      className="collapse collapse-arrow bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800"
+                      className="collapse collapse-arrow bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10"
                     >
                       <input type="checkbox" defaultChecked={idx === 0} aria-label={faq.question} />
-                      <div className="collapse-title font-bold text-slate-900 dark:text-white py-5 px-6">
+                      <div className="collapse-title font-bold text-slate-900 dark:text-white py-4 px-5 text-sm sm:text-base">
                         {faq.question}
                       </div>
-                      <div className="collapse-content text-slate-600 dark:text-slate-300 px-6">
+                      <div className="collapse-content text-slate-600 dark:text-slate-300 px-5 text-sm">
                         <p className="pb-2 leading-relaxed">{faq.answer}</p>
                       </div>
                     </div>
@@ -281,44 +273,52 @@ export default async function ProductDetailPage({ params }) {
               </section>
             )}
 
-            <ProductInquiryActions product={product} />
+            <div className="mt-10">
+              <ProductInquiryActions product={product} />
+            </div>
           </div>
         </div>
 
         {/* Related Processes */}
-        <section className="mt-20 pt-20 border-t border-slate-200/70 dark:border-slate-800">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="text-4xl font-extrabold text-slate-900 dark:text-white">
+        <section className="mt-16 pt-14 border-t border-slate-200 dark:border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               More in {category.name}
             </h2>
-            <Link href={`/categories/${category.id}`} className="text-blue-600 dark:text-sky-400 font-bold hover:underline">
-              View All Processes &rarr;
+            <Link
+              href={`/categories/${category.id}`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-sky-400 hover:underline"
+            >
+              View All Processes
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {category.products
               .filter((p) => p.id !== product_id)
               .slice(0, 4)
               .map((item, idx) => (
-                <Reveal key={item.id} delay={idx * 60}>
+                <Reveal key={item.id} delay={idx * 50}>
                   <Link
                     href={`/products/${item.id}`}
-                    className="group h-full bg-white dark:bg-slate-900 p-6 rounded-[2rem] border border-slate-200/70 dark:border-slate-800 hover:border-blue-500 smooth-card shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col gap-6"
+                    className="group h-full bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-blue-500/50 smooth-card shadow-sm hover:shadow-lg flex flex-col gap-4"
                   >
-                    <div className="relative aspect-square bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden">
+                    <div className="relative aspect-square bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden">
                       <Image
                         src={item.image}
                         alt={item.name}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
                         className="object-cover smooth-img group-hover:scale-105"
                       />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-2 group-hover:text-blue-600 dark:group-hover:text-sky-400 smooth-link">
+                      <h3 className="font-bold text-slate-900 dark:text-white text-base mb-1 group-hover:text-blue-600 dark:group-hover:text-sky-400 smooth-link">
                         {item.name}
                       </h3>
-                      <span className="text-xs font-black text-blue-600 dark:text-sky-400 uppercase tracking-widest">
+                      <span className="text-xs font-semibold text-blue-600 dark:text-sky-400 inline-flex items-center gap-1">
                         Explore Process
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
                   </Link>
